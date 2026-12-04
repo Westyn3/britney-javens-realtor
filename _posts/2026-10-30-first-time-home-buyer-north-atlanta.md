@@ -9,7 +9,7 @@ Buying your first home is one of those things everyone assumes you somehow alrea
 
 ## Step one: talk to a lender before you scroll
 
-Not to commit — to learn. A 30-minute pre-approval conversation tells you your real budget, your likely payment, and what down-payment assistance or loan programs you may qualify for. It costs nothing and turns anxiety into a number.
+Not to commit — to learn. A 30-minute pre-approval conversation tells you your real budget, your likely payment, and what down-payment assistance or loan programs you may qualify for. It costs nothing and turns anxiety into a number. Buying on your own? My guide to [buying a home as a single woman in North Atlanta](/blog/buying-a-home-single-woman-north-atlanta/) covers the budget, safety and resale questions I worked through when I bought solo.
 
 ## Step two: define the life, then the house
 

@@ -277,6 +277,9 @@ section { padding: 96px 0; }
 .city-prose { max-width: 720px; margin-top: 32px; }
 .city-prose p { font-size: 0.98rem; color: var(--mid); line-height: 1.9; margin-bottom: 20px; }
 .city-prose p:last-child { margin-bottom: 0; }
+.city-prose table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; font-size: 0.9rem; display: block; overflow-x: auto; }
+.city-prose th, .city-prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--mid); line-height: 1.5; }
+.city-prose th { font-weight: 600; color: var(--gold-text); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
 .page-hero .btn-gold { margin-top: 28px; }
 .page-hero .hero-phone { margin-top: 24px; }
