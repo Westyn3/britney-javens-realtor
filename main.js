@@ -156,6 +156,11 @@ if (form) {
         phone_number: href.replace('tel:', ''),
         page_path: location.pathname
       });
+    } else if (href.startsWith('sms:')) {
+      track('text_click', {
+        phone_number: href.replace('sms:', ''),
+        page_path: location.pathname
+      });
     } else if (href.startsWith('mailto:')) {
       track('email_click', { page_path: location.pathname });
     } else if (href.includes('calendly.com')) {
@@ -212,4 +217,37 @@ if (form) {
       track('text_click', { phone_number: '6787808238', page_path: location.pathname, placement: 'sticky_bar' });
     });
   }
+})();
+
+/* ───── Lead attribution: first-touch source stamped on every Formspree form ─────
+   Records where a visitor first came from (referrer, landing page, utm_source,
+   utm_medium) for the session and adds it as hidden fields so each lead email
+   shows how the person found the site (e.g. GBP vs. organic search). */
+(() => {
+  try {
+    const ss = window.sessionStorage;
+    const qs = new URLSearchParams(location.search);
+    if (!ss.getItem('lead_landing')) {
+      ss.setItem('lead_landing', location.pathname + location.search);
+      ss.setItem('lead_ref', document.referrer || 'direct');
+      ss.setItem('lead_src', qs.get('utm_source') || '');
+      ss.setItem('lead_med', qs.get('utm_medium') || '');
+    }
+    const fields = {
+      lead_referrer: ss.getItem('lead_ref') || document.referrer || 'direct',
+      lead_landing_page: ss.getItem('lead_landing') || location.pathname,
+      lead_submitted_from: location.pathname,
+      lead_utm_source: ss.getItem('lead_src') || qs.get('utm_source') || '',
+      lead_utm_medium: ss.getItem('lead_med') || qs.get('utm_medium') || ''
+    };
+    document.querySelectorAll('form').forEach((f) => {
+      const action = f.getAttribute('action') || '';
+      if (!action.includes('formspree')) return;
+      Object.keys(fields).forEach((k) => {
+        let i = f.querySelector('input[name="' + k + '"]');
+        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = k; f.appendChild(i); }
+        i.value = fields[k];
+      });
+    });
+  } catch (e) {}
 })();
